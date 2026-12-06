@@ -1,0 +1,116 @@
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.dark {
+  --font-serif: 'Newsreader', Georgia, Cambria, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --bg: #0d1117;
+  --surface: #131922;
+  --surface-elevated: #1a2230;
+  --border: #252f3f;
+  --border-strong: #37455c;
+
+  --text: #e6edf3;
+  --text-muted: #9aa7b8;
+  --text-subtle: #78869a;
+
+  --accent: #7c83ff;
+  --accent-foreground: #0b0f17;
+  --accent-soft: rgba(124, 131, 255, 0.14);
+
+  --math: #38bdf8;
+  --math-soft: rgba(56, 189, 248, 0.14);
+
+  --verdict-guaranteed: #34d399;
+  --verdict-guaranteed-soft: rgba(52, 211, 153, 0.14);
+  --verdict-observed: #fbbf24;
+  --verdict-observed-soft: rgba(251, 191, 36, 0.14);
+  --verdict-verified: #38bdf8;
+  --verdict-verified-soft: rgba(56, 189, 248, 0.14);
+  --verdict-danger: #f87171;
+  --verdict-danger-soft: rgba(248, 113, 113, 0.14);
+}
+
+.light {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-elevated: #eef1f5;
+  --border: #d5dce6;
+  --border-strong: #9fb0c7;
+
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+
+  --accent: #4338ca;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(67, 56, 202, 0.1);
+
+  --math: #0369a1;
+  --math-soft: rgba(3, 105, 161, 0.1);
+
+  --verdict-guaranteed: #047857;
+  --verdict-guaranteed-soft: rgba(4, 120, 87, 0.1);
+  --verdict-observed: #b45309;
+  --verdict-observed-soft: rgba(180, 83, 9, 0.1);
+  --verdict-verified: #0369a1;
+  --verdict-verified-soft: rgba(3, 105, 161, 0.1);
+  --verdict-danger: #b91c1c;
+  --verdict-danger-soft: rgba(185, 28, 28, 0.1);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.prose-lab {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+[data-reduce-motion='true'] *,
+[data-reduce-motion='true'] *::before,
+[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
