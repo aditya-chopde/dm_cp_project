@@ -32,8 +32,8 @@ export function Sidebar() {
     <aside
       aria-label="Primary navigation"
       className={cn(
-        'hidden md:flex md:flex-col md:shrink-0 border-r border-border bg-surface transition-[width] duration-200',
-        collapsed ? 'md:w-16' : 'md:w-56 lg:w-68 xl:w-72'
+        'hidden md:sticky md:top-0 md:flex md:h-screen md:flex-col md:shrink-0 border-r border-border bg-surface transition-[width] duration-200',
+        collapsed ? 'md:w-16' : 'md:w-56 lg:w-64 xl:w-72'
       )}
     >
       <div className="flex h-14 items-center justify-between border-b border-border px-3.5">
