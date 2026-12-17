@@ -1,12 +1,14 @@
 'use client';
 
 import * as React from 'react';
+import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
 import { useUiStore } from '@/lib/store/uiStore';
 
 export function PageShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const theme = useUiStore((s) => s.theme);
   const reduceMotion = useUiStore((s) => s.reduceMotion);
 
@@ -16,6 +18,10 @@ export function PageShell({ children }: { children: React.ReactNode }) {
     root.classList.add(theme);
     root.dataset.reduceMotion = reduceMotion ? 'true' : 'false';
   }, [theme, reduceMotion]);
+
+  if (pathname === '/') {
+    return <div className="min-h-screen bg-bg text-text">{children}</div>;
+  }
 
   return (
     <div className="flex min-h-screen bg-bg text-text">

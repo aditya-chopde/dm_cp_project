@@ -17,7 +17,7 @@ import { useUiStore } from '@/lib/store/uiStore';
 import { cn } from '@/lib/utils';
 
 const TOP_LINKS = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/practice', label: 'Practice', icon: Dices },
   { href: '/learn', label: 'Learn', icon: BookOpen },
   { href: '/about', label: 'About', icon: Info },
@@ -80,10 +80,7 @@ export function Sidebar() {
           <ul className="space-y-0.5">
             {TOP_LINKS.map((item) => {
               const Icon = item.icon;
-              const active =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(item.href);
+              const active = pathname.startsWith(item.href);
 
               return (
                 <li key={item.href}>

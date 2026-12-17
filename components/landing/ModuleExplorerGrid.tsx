@@ -58,7 +58,11 @@ export function ModuleExplorerGrid() {
   );
 
   return (
-    <section aria-labelledby="modules-heading" className="space-y-4">
+    <section
+      id="modules"
+      aria-labelledby="modules-heading"
+      className="scroll-mt-20 space-y-4"
+    >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="modules-heading" className="font-serif text-2xl font-medium text-text">
@@ -170,10 +174,13 @@ export function ModuleExplorerGrid() {
                     </ul>
                   </div>
 
-                  <Link href={mod.href} className="inline-block">
-                    <Button variant="outline" size="sm" className="w-full justify-between">
+                  <Link href={mod.href} className="group inline-block">
+                    <Button variant="outline" size="sm" className="w-full justify-between transition-colors duration-200 group-hover:border-accent/60">
                       <span>Explore {mod.number}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </Button>
                   </Link>
                 </div>

@@ -17,9 +17,11 @@ export function TopBar() {
 
   const activeModule = UNIT_3_MODULES.find((m) => m.href === pathname);
 
-  let sectionTitle = 'Overview';
+  let sectionTitle = 'Dashboard';
   if (activeModule) {
     sectionTitle = `${activeModule.number} ${activeModule.name}`;
+  } else if (pathname.startsWith('/dashboard')) {
+    sectionTitle = 'Dashboard';
   } else if (pathname.startsWith('/practice')) {
     sectionTitle = 'Practice Problem Generator';
   } else if (pathname.startsWith('/learn')) {

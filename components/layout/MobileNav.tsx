@@ -90,14 +90,14 @@ export function MobileNav() {
         className="fixed inset-x-0 bottom-0 z-30 flex h-14 items-center justify-around border-t border-border bg-surface px-2 md:hidden"
       >
         <Link
-          href="/"
+          href="/dashboard"
           className={cn(
             'flex flex-col items-center gap-0.5 rounded-sm px-2 py-1 text-[11px]',
-            pathname === '/' ? 'text-accent font-medium' : 'text-text-muted'
+            pathname.startsWith('/dashboard') ? 'text-accent font-medium' : 'text-text-muted'
           )}
         >
           <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-          <span>Home</span>
+          <span>Dashboard</span>
         </Link>
 
         <button
