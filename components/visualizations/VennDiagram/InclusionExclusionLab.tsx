@@ -94,6 +94,15 @@ export function InclusionExclusionLab() {
     [setCount, validation]
   );
 
+  const unionFormula = {
+    2: String.raw`|A \cup B| = |A| + |B| - |A \cap B|`,
+    3: String.raw`|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |B \cap C| - |C \cap A| + |A \cap B \cap C|`,
+    4: String.raw`\begin{aligned}|A \cup B \cup C \cup D| ={}& |A| + |B| + |C| + |D| \\
+      &- |A \cap B| - |A \cap C| - |A \cap D| - |B \cap C| - |B \cap D| - |C \cap D| \\
+      &+ |A \cap B \cap C| + |A \cap B \cap D| + |A \cap C \cap D| + |B \cap C \cap D| \\
+      &- |A \cap B \cap C \cap D|\end{aligned}`,
+  }[setCount];
+
   return (
     <ModulePageTemplate
       slug="inclusion-exclusion"
@@ -116,8 +125,8 @@ export function InclusionExclusionLab() {
       learnSection={
         <FormulaBlock
           label="3.3"
-          latex="\left|\bigcup_{i=1}^{n} S_i\right| = \sum_{\emptyset \neq J \subseteq \{1,\dots,n\}} (-1)^{|J|-1} \left|\bigcap_{j \in J} S_j\right|"
-          caption="Any element in k >= 1 sets is counted C(k,1) - C(k,2) + C(k,3) - ... = 1 time in total."
+          latex={unionFormula}
+          caption="Add the individual set sizes, subtract pairwise intersections, add triple intersections, and alternate signs for larger intersections."
         />
       }
       experimentSection={

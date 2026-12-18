@@ -15,6 +15,9 @@
   --surface-elevated: #1a2230;
   --border: #252f3f;
   --border-strong: #37455c;
+  --scrollbar-track: #10151d;
+  --scrollbar-thumb: #37455c;
+  --scrollbar-thumb-hover: #596b88;
 
   --text: #e6edf3;
   --text-muted: #9aa7b8;
@@ -43,6 +46,9 @@
   --surface-elevated: #eef1f5;
   --border: #d5dce6;
   --border-strong: #9fb0c7;
+  --scrollbar-track: #e8ecf2;
+  --scrollbar-thumb: #aab6c6;
+  --scrollbar-thumb-hover: #7f90a8;
 
   --text: #111827;
   --text-muted: #4b5563;
@@ -82,6 +88,35 @@ body {
   background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
 }
 
 .prose-lab {
